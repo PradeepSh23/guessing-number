@@ -1,0 +1,11 @@
+<button id="logoutBtn" style="padding: 10px 20px; background: #ff6b6b; color: white; border: none; border-radius: 25px; cursor: pointer;">
+    Logout
+</button>
+
+<script>
+document.getElementById('logoutBtn').addEventListener('click', function() {
+    localStorage.removeItem('userData');
+    alert('You have been logged out!');
+    window.location.href = 'login.html';
+});
+</script>

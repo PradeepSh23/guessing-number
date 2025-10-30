@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Foodie – Modern Recipe App</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fffaf5; --fg:#0f172a; --muted:#475569;
+      --card:#ffffff; --border:#ebe7e2;
+      --acc: #f97316; /* orange */
+      --acc2:#22c55e; /* green */
+      --grad1:#ffe8cc; --grad2:#e0ffee; --grad3:#fff1f2;
+    }
+    [data-theme="dark"]{
+      --bg:#0b1220; --fg:#e5e7eb; --muted:#94a3b8;
+      --card:#0f172a; --border:#1f2937;
+      --grad1:#1e293b; --grad2:#0b3b2f; --grad3:#2b1d1d;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:inherit}
+
+    /* Subtle kitchen pattern background */
+    .bg-pattern{
+      position:fixed;inset:0;z-index:-1;opacity:.2;pointer-events:none;
+      background-image:
+        radial-gradient(circle at 10% 20%, var(--grad1) 0 20%, transparent 21%),
+        radial-gradient(circle at 90% 10%, var(--grad2) 0 18%, transparent 19%),
+        radial-gradient(circle at 80% 80%, var(--grad3) 0 16%, transparent 17%);
+      filter:saturate(1.2);
+    }
+
+    header{
+      position:sticky;top:0;background:linear-gradient(180deg, rgba(255,255,255,.7), transparent);
+      backdrop-filter: blur(10px);border-bottom:1px solid var(--border);
+    }
+    .wrap{max-width:1200px;margin:0 auto;padding:16px}
+    .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+    .brand{font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:28px}
+    .chip{padding:8px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);cursor:pointer}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding:28px 0}
+    .h-title{font-family:Poppins,Inter,sans-serif;font-size:40px;line-height:1.1;margin:0}
+    .h-sub{color:var(--muted);margin:8px 0 20px}
+
+    .search{
+      display:flex;gap:8px;flex-wrap:wrap
+    }
+    .search input,.search select{
+      padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--fg);outline:none
+    }
+    .btn{padding:12px 16px;border-radius:12px;border:1px solid transparent;background:var(--fg);color:var(--bg);font-weight:700;cursor:pointer}
+    .btn-ghost{padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--fg);cursor:pointer;font-weight:600}
+    .btn-accent{background:var(--acc)}
+
+    /* Animated dish (steam + floating spices) */
+    .dish{
+      position:relative;height:260px;border-radius:24px;background:linear-gradient(135deg, var(--grad1), var(--grad2));
+      display:grid;place-items:center;overflow:hidden;border:1px solid var(--border)
+    }
+    .pot{position:absolute;bottom:10px;width:220px;height:120px;border-radius:0 0 120px 120px;background:#222;box-shadow:inset 0 -8px 0 #333;}
+    .pot:before{content:"";position:absolute;left:-10px;right:-10px;top:-16px;height:18px;border-radius:12px;background:#111}
+
+    /* boiling bubbles */
+    .bubbles span{position:absolute;bottom:40px;left:50%;width:10px;height:10px;background:#9ae6b4;border-radius:50%;opacity:.7;animation:rise 3s infinite ease-in}
+    .bubbles span:nth-child(2){left:40%;animation-delay:.5s}
+    .bubbles span:nth-child(3){left:60%;animation-delay:1s}
+    .bubbles span:nth-child(4){left:45%;animation-delay:1.5s}
+    @keyframes rise{0%{transform:translate(-50%,0) scale(.8)}100%{transform:translate(-50%,-140px) scale(1);opacity:0}}
+
+    /* Steam */
+    .steam{position:absolute;bottom:100px;left:50%;width:160px;height:140px;transform:translateX(-50%);}
+    .steam:before,.steam:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 60%, rgba(255,255,255,.7), rgba(255,255,255,0));filter:blur(12px);animation:steam 4s linear infinite}
+    .steam:after{animation-delay:2s}
+    @keyframes steam{0%{transform:translateY(20px) scale(.9);opacity:.8}50%{transform:translateY(-10px) scale(1.05);opacity:.5}100%{transform:translateY(-30px) scale(1.15);opacity:0}}
+
+    /* floating spices */
+    .spice{position:absolute;font-size:22px;animation:float 6s ease-in-out infinite}
+    .spice.s1{top:24px;left:20px;animation-delay:.2s}
+    .spice.s2{top:18px;right:24px;animation-delay:1s}
+    .spice.s3{bottom:60px;right:40px;animation-delay:1.8s}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+    /* Category cards */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:transform .15s, box-shadow .2s;cursor:pointer}
+    .card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.08)}
+    .card .c-img{height:110px;background:linear-gradient(135deg, var(--grad2), var(--grad3));display:grid;place-items:center;font-size:36px}
+    .card .c-body{padding:12px}
+
+    /* Recipe list */
+    .recipes{margin-top:10px}
+    .r-card{display:flex;gap:12px;padding:10px;border:1px solid var(--border);border-radius:14px;background:var(--card);align-items:center}
+    .r-card img{width:96px;height:72px;object-fit:cover;border-radius:10px}
+    .tag{font-size:12px;color:var(--muted)}
+    .star{margin-left:auto;font-size:20px}
+
+    /* Drawer / Modal */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;padding:16px;z-index:50}
+    .modal.open{display:grid}
+    .sheet{width:min(900px,100%);max-height:88vh;overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:18px}
+    .sheet header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--border)}
+
+    .detail{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;padding:16px}
+    .detail img.hero{width:100%;height:300px;object-fit:cover;border-radius:14px}
+
+    .list{margin:0;padding-left:20px}
+
+    .carousel{display:grid;grid-auto-flow:column;grid-auto-columns:80%;gap:12px;overflow:auto;scroll-snap-type:x mandatory}
+    .carousel > div{scroll-snap-align:start}
+
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .detail{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  <header>
+    <div class="wrap row">
+      <div class="brand">🍳 Foodie</div>
+      <div class="row" style="margin-left:auto">
+        <button class="btn-ghost" id="toggleTheme">🌙 Dark</button>
+        <button class="btn" id="openAdd">➕ Add Recipe</button>
+        <button class="btn-ghost" id="openFavs">⭐ Favorites</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <h1 class="h-title">Cook, Watch, Relish.
+          <span style="display:block;color:var(--acc)">Beautiful recipes that come alive.</span></h1>
+        <p class="h-sub">Search by cuisine, ingredients, or time. Save favorites, hear steps with voice, and cook with animated timers.</p>
+
+        <div class="search">
+          <input id="q" placeholder="Search recipe or ingredient…" />
+          <select id="byCuisine">
+            <option value="">Cuisine (All)</option>
+            <option>Indian</option><option>Italian</option><option>Chinese</option><option>Fast Food</option><option>Healthy</option><option>Desserts</option>
+          </select>
+          <select id="byTime">
+            <option value="">Time (Any)</option>
+            <option value="15">≤ 15 min</option>
+            <option value="30">≤ 30 min</option>
+            <option value="45">≤ 45 min</option>
+            <option value="60">≤ 60 min</option>
+          </select>
+          <button class="btn btn-accent" id="doSearch">Search</button>
+        </div>
+      </div>
+
+      <!-- Animated dish -->
+      <div class="dish">
+        <div class="steam"></div>
+        <div class="bubbles"><span></span><span></span><span></span><span></span></div>
+        <div class="spice s1">🌶️</div>
+        <div class="spice s2">🧄</div>
+        <div class="spice s3">🌿</div>
+        <div class="pot"></div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <h2 style="margin:10px 0 6px">Explore by Category</h2>
+    <div class="grid" id="cats"></div>
+
+    <!-- Recipes -->
+    <h2 style="margin:16px 0 6px">Popular Recipes</h2>
+    <div class="grid recipes" id="list"></div>
+
+    <!-- Chef's Recommendations Carousel -->
+    <h2 style="margin:16px 0 8px">Chef’s Recommendations</h2>
+    <div class="carousel" id="recs"></div>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="modal" id="detailModal">
+    <div class="sheet">
+      <header class="row wrap" style="justify-content:space-between">
+        <strong style="font-family:Poppins;font-size:20px">Recipe Detail</strong>
+        <div class="row">
+          <button class="btn-ghost" id="speakBtn">🔊 Read Steps</button>
+          <button class="btn-ghost" id="stopSpeak">⏹ Stop</button>
+          <button class="btn-ghost" id="closeDetail">✖ Close</button>
+        </div>
+      </header>
+      <div class="detail">
+        <div>
+          <img id="dImg" class="hero" alt="Recipe" />
+          <div class="row" style="gap:8px;margin:8px 0 0">
+            <span class="tag">Cuisine: <b id="dCuisine"></b></span>
+            <span class="tag">Time: <b id="dTime"></b> min</span>
+            <button class="chip" id="favBtn">☆ Favorite</button>
+          </div>
+
+          <h3>Ingredients</h3>
+          <ul class="list" id="dIngr"></ul>
+
+          <h3>Steps</h3>
+          <ol class="list" id="dSteps"></ol>
+
+          <div class="row" style="gap:8px;margin:10px 0">
+            <input id="timerInput" type="number" min="1" placeholder="Step timer (min)" class="chip" style="width:180px"/>
+            <button class="btn" id="startTimer">⏱️ Start Timer</button>
+            <span id="timerLabel" class="tag"></span>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Tutorial Video</h3>
+          <iframe id="dVid" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <div class="row" style="margin-top:12px">
+            <span class="tag">Rate this: </span>
+            <div id="rating" class="row" style="gap:6px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Recipe Modal -->
+  <div class="modal" id="addModal">
+    <div class="sheet">
+      <header class="row wrap" style="justify-content:space-between">
+        <strong style="font-family:Poppins;font-size:20px">Add Recipe</strong>
+        <button class="btn-ghost" id="closeAdd">✖ Close</button>
+      </header>
+      <div class="wrap" style="padding-top:6px">
+        <form id="addForm" class="row" style="align-items:flex-start;gap:16px">
+          <div style="flex:1;min-width:260px">
+            <label class="tag">Name</label>
+            <input name="name" required class="chip" style="width:100%">
+            <label class="tag">Cuisine</label>
+            <select name="cuisine" class="chip" style="width:100%">
+              <option>Indian</option><option>Italian</option><option>Chinese</option><option>Fast Food</option><option>Healthy</option><option>Desserts</option>
+            </select>
+            <label class="tag">Cook Time (min)</label>
+            <input name="time" type="number" min="1" class="chip" style="width:100%">
+            <label class="tag">Image URL</label>
+            <input name="image" class="chip" style="width:100%" placeholder="https://…">
+            <label class="tag">YouTube URL</label>
+            <input name="video" class="chip" style="width:100%" placeholder="https://www.youtube.com/watch?v=…">
+          </div>
+          <div style="flex:1;min-width:260px">
+            <label class="tag">Ingredients (one per line)</label>
+            <textarea name="ingredients" rows="7" class="chip" style="width:100%"></textarea>
+            <label class="tag">Steps (one per line)</label>
+            <textarea name="steps" rows="7" class="chip" style="width:100%"></textarea>
+            <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn">Save</button></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Favorites Modal -->
+  <div class="modal" id="favModal">
+    <div class="sheet">
+      <header class="row wrap" style="justify-content:space-between">
+        <strong style="font-family:Poppins;font-size:20px">Your Favorites</strong>
+        <button class="btn-ghost" id="closeFavs">✖ Close</button>
+      </header>
+      <div class="wrap" id="favList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding-top:10px"></div>
+    </div>
+  </div>
+
+  <script>
+    // --- Sample images (royalty-free): Unsplash/Pexels suggestions
+    // Unsplash keywords: "indian curry", "pasta bowl", "fried rice", "salad bowl", "gulab jamun"
+
+    const $ = (q)=>document.querySelector(q);
+    const $$ = (q)=>document.querySelectorAll(q);
+
+    const toEmbed = (url)=>{
+      try{
+        const u = new URL(url);
+        if(u.hostname.includes('youtube.com')){return `https://www.youtube.com/embed/${u.searchParams.get('v')||''}`}
+        if(u.hostname.includes('youtu.be')){return `https://www.youtube.com/embed/${u.pathname.slice(1)}`}
+        return url;
+      }catch{ return url }
+    }
+
+    const store = {
+      get(key, fallback){ try{ return JSON.parse(localStorage.getItem(key)) ?? fallback }catch{ return fallback } },
+      set(key, val){ localStorage.setItem(key, JSON.stringify(val)) }
+    }
+
+    let recipes = store.get('recipes_v2', [
+      {id: uid(), name:'Paneer Butter Masala', cuisine:'Indian', time:35,
+       image:'https://images.unsplash.com/photo-1625944524505-22b09b0a40b8?q=80&w=1400&auto=format&fit=crop',
+       video:'https://www.youtube.com/watch?v=2W3dTKu6t-4',
+       ingredients:['Paneer – 250 g','Butter – 2 tbsp','Onion – 2','Tomato puree – 1 cup','Cashew – 10','Cream – 3 tbsp','Spices & salt'],
+       steps:['Saute onion + ginger-garlic','Add tomato-cashew gravy','Add spices & simmer','Paneer + cream + kasuri methi','Garnish & serve']},
+      {id: uid(), name:'Creamy Pasta', cuisine:'Italian', time:25,
+       image:'https://images.unsplash.com/photo-1523986371872-9d3ba2e2f642?q=80&w=1400&auto=format&fit=crop',
+       video:'https://youtu.be/3AAdKl1UYZs',
+       ingredients:['Pasta – 200 g','Cream – 1/2 cup','Garlic – 3 cloves','Olive oil – 2 tbsp','Cheese – 1/3 cup','Salt & pepper'],
+       steps:['Boil pasta','Saute garlic in oil','Add cream + cheese','Mix pasta & seasonings']},
+      {id: uid(), name:'Veg Fried Rice', cuisine:'Chinese', time:20,
+       image:'https://images.unsplash.com/photo-1604908554007-9e8b1bb6d2d0?q=80&w=1400&auto=format&fit=crop',
+       video:'https://www.youtube.com/watch?v=1lRZ9yZpaxM',
+       ingredients:['Cooked rice – 2 cups','Mixed veggies','Soy sauce – 1 tbsp','Vinegar – 1 tsp','Salt & pepper'],
+       steps:['Stir-fry veggies','Add rice & sauces','Toss well & serve hot']},
+      {id: uid(), name:'Green Salad Bowl', cuisine:'Healthy', time:10,
+       image:'https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=1400&auto=format&fit=crop',
+       video:'https://youtu.be/SY3kR2EwQ2o',
+       ingredients:['Lettuce','Cucumber','Avocado','Olive oil','Lemon','Salt'],
+       steps:['Chop veggies','Whisk dressing','Toss & serve']},
+      {id: uid(), name:'Gulab Jamun', cuisine:'Desserts', time:45,
+       image:'https://images.unsplash.com/photo-1598514982171-2a7fcbdeb18f?q=80&w=1400&auto=format&fit=crop',
+       video:'https://www.youtube.com/watch?v=8d1y4H7E0tI',
+       ingredients:['Khoya – 1 cup','Maida – 2 tbsp','Sugar syrup','Cardamom','Ghee for frying'],
+       steps:['Knead dough','Fry balls on low heat','Dip in warm syrup']},
+    ]);
+
+    let favorites = new Set(store.get('favorites_v2', []));
+
+    // Categories
+    const CATS = [
+      {name:'Indian', icon:'🫓'},
+      {name:'Italian', icon:'🍝'},
+      {name:'Chinese', icon:'🍚'},
+      {name:'Fast Food', icon:'🍔'},
+      {name:'Healthy', icon:'🥗'},
+      {name:'Desserts', icon:'🍰'},
+    ];
+
+    // Render Helpers
+    function renderCategories(){
+      const el = $('#cats');
+      el.innerHTML = CATS.map(c=>`
+        <div class="card" data-cat="${c.name}">
+          <div class="c-img">${c.icon}</div>
+          <div class="c-body">
+            <div style="font-weight:700">${c.name}</div>
+            <div class="tag">Explore ${c.name} dishes</div>
+          </div>
+        </div>
+      `).join('');
+      el.querySelectorAll('.card').forEach(card=>card.addEventListener('click',()=>{
+        $('#byCuisine').value = card.dataset.cat; doSearch();
+        window.scrollTo({top:document.body.scrollHeight/3, behavior:'smooth'});
+      }))
+    }
+
+    function recipeCard(r){
+      return `<div class="r-card">
+        <img src="${r.image}" alt="${r.name}" loading="lazy"/>
+        <div>
+          <div style="font-weight:700">${r.name}</div>
+          <div class="tag">${r.cuisine} • ${r.time} min</div>
+        </div>
+        <button class="chip" data-open="${r.id}">View</button>
+        <div class="star">${favorites.has(r.id)?'★':'☆'}</div>
+      </div>`
+    }
+
+    function renderList(list){
+      const el = $('#list');
+      el.innerHTML = list.map(recipeCard).join('');
+      el.querySelectorAll('[data-open]').forEach(btn=>btn.addEventListener('click',()=>openDetail(btn.dataset.open)))
+      // star toggle
+      el.querySelectorAll('.r-card .star').forEach((s,idx)=>{
+        s.addEventListener('click',()=>{
+          const r = list[idx];
+          toggleFav(r.id); s.textContent = favorites.has(r.id)?'★':'☆';
+        })
+      })
+    }
+
+    function renderRecs(){
+      const el = $('#recs');
+      const picks = [...recipes].sort(()=>Math.random()-0.5).slice(0,5);
+      el.innerHTML = picks.map(r=>`<div class="card" style="border-radius:16px">
+        <div class="c-img" style="height:140px"><img src="${r.image}" alt="${r.name}" style="width:100%;height:100%;object-fit:cover;border-radius:0"></div>
+        <div class="c-body">
+          <div style="font-weight:700">${r.name}</div>
+          <div class="tag">${r.cuisine} • ${r.time} min</div>
+          <button class="chip" data-open="${r.id}" style="margin-top:8px">Cook Now</button>
+        </div>
+      </div>`).join('');
+      el.querySelectorAll('[data-open]').forEach(btn=>btn.addEventListener('click',()=>openDetail(btn.dataset.open)))
+    }
+
+    // Search
+    function doSearch(){
+      const q = $('#q').value.trim().toLowerCase();
+      const c = $('#byCuisine').value;
+      const t = Number($('#byTime').value || 0);
+      const list = recipes.filter(r=>{
+        const okQ = !q || r.name.toLowerCase().includes(q) || r.ingredients.join(' ').toLowerCase().includes(q);
+        const okC = !c || r.cuisine===c;
+        const okT = !t || r.time <= t;
+        return okQ && okC && okT;
+      });
+      renderList(list);
+    }
+
+    // Detail
+    let current = null; let timer=null; let left=0;
+    function openDetail(id){
+      current = recipes.find(r=>r.id===id);
+      if(!current) return;
+      $('#detailModal').classList.add('open');
+      $('#dImg').src = current.image;
+      $('#dCuisine').textContent = current.cuisine;
+      $('#dTime').textContent = current.time;
+      $('#dVid').src = toEmbed(current.video);
+      $('#favBtn').textContent = favorites.has(current.id) ? '★ Favorited' : '☆ Favorite';
+      $('#dIngr').innerHTML = current.ingredients.map((x,i)=>`<li><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-ck="${i}"> <span>${x}</span></label></li>`).join('');
+      $('#dSteps').innerHTML = current.steps.map((s,i)=>`<li style="margin:6px 0">${i+1}. ${s}</li>`).join('');
+    }
+
+    function closeDetail(){
+      $('#detailModal').classList.remove('open');
+      $('#dVid').src = '';
+      stopSpeak();
+      clearInterval(timer); $('#timerLabel').textContent='';
+    }
+
+    function toggleFav(id){
+      if(favorites.has(id)) favorites.delete(id); else favorites.add(id);
+      store.set('favorites_v2', [...favorites]);
+      renderFavs();
+    }
+
+    // Favorites modal
+    function openFavs(){
+      $('#favModal').classList.add('open');
+      renderFavs();
+    }
+    function renderFavs(){
+      const el = $('#favList');
+      const list = recipes.filter(r=>favorites.has(r.id));
+      el.innerHTML = list.length? list.map(r=>`<div class="r-card"><img src="${r.image}"><div><div style="font-weight:700">${r.name}</div><div class="tag">${r.cuisine} • ${r.time} min</div></div><button class="chip" data-open="${r.id}">Open</button></div>`).join('') : '<div class="tag">No favorites yet.</div>';
+      el.querySelectorAll('[data-open]').forEach(btn=>btn.addEventListener('click',()=>{openDetail(btn.dataset.open); $('#favModal').classList.remove('open')}))
+    }
+
+    // Add recipe
+    function openAdd(){ $('#addModal').classList.add('open') }
+    function closeAdd(){ $('#addModal').classList.remove('open') }
+
+    $('#addForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const r = {
+        id: uid(),
+        name: fd.get('name').trim(),
+        cuisine: fd.get('cuisine'),
+        time: Number(fd.get('time')||30),
+        image: fd.get('image') || 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1400&auto=format&fit=crop',
+        video: fd.get('video')||'',
+        ingredients: (fd.get('ingredients')||'').split(/\n|,/).map(s=>s.trim()).filter(Boolean),
+        steps: (fd.get('steps')||'').split(/\n/).map(s=>s.trim()).filter(Boolean),
+      }
+      if(!r.name || !r.ingredients.length || !r.steps.length) return alert('Name, ingredients and steps are required');
+      recipes = [r, ...recipes]; store.set('recipes_v2', recipes);
+      closeAdd(); renderList(recipes); openDetail(r.id);
+    })
+
+    // Voice
+    function speak(text){ try{ const u = new SpeechSynthesisUtterance(text); u.lang='en-IN'; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch{} }
+    function stopSpeak(){ try{ speechSynthesis.cancel(); }catch{} }
+
+    // Timer
+    function startTimer(){
+      const mins = Number($('#timerInput').value||0); if(!mins) return alert('Enter minutes');
+      left = mins*60; clearInterval(timer);
+      timer = setInterval(()=>{
+        left--; const m = String(Math.floor(left/60)).padStart(2,'0'); const s = String(left%60).padStart(2,'0');
+        $('#timerLabel').textContent = `⏳ ${m}:${s}`;
+        if(left<=0){ clearInterval(timer); $('#timerLabel').textContent='✅ Done!'; speak('Timer done. Next step.'); }
+      },1000)
+    }
+
+    // Rating stars
+    function renderRating(){
+      const el = $('#rating'); el.innerHTML='';
+      for(let i=1;i<=5;i++){ const b=document.createElement('button'); b.className='chip'; b.textContent='☆'; b.dataset.v=i; el.appendChild(b); }
+      el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+        const v = Number(b.dataset.v); [...el.children].forEach((c,idx)=>c.textContent = idx < v ? '★':'☆');
+      }))
+    }
+
+    // Theme
+    function setTheme(dark){ document.documentElement.setAttribute('data-theme', dark? 'dark':'light'); store.set('theme', dark?1:0); $('#toggleTheme').textContent = dark? '☀️ Light':'🌙 Dark' }
+
+    // Utils
+    function uid(){ return Math.random().toString(36).slice(2,9) }
+
+    // Events
+    $('#doSearch').addEventListener('click', doSearch);
+    $('#q').addEventListener('keydown', e=>{ if(e.key==='Enter') doSearch() });
+    $('#toggleTheme').addEventListener('click', ()=> setTheme(document.documentElement.getAttribute('data-theme')!=='dark'));
+
+    $('#closeDetail').addEventListener('click', closeDetail);
+    $('#openFavs').addEventListener('click', openFavs); $('#closeFavs').addEventListener('click', ()=>$('#favModal').classList.remove('open'));
+    $('#openAdd').addEventListener('click', openAdd); $('#closeAdd').addEventListener('click', closeAdd);
+
+    $('#favBtn').addEventListener('click', ()=>{ if(!current) return; toggleFav(current.id); $('#favBtn').textContent = favorites.has(current.id) ? '★ Favorited' : '☆ Favorite' })
+    $('#speakBtn').addEventListener('click', ()=> current && speak(current.steps.join('. ')) )
+    $('#stopSpeak').addEventListener('click', stopSpeak)
+    $('#startTimer').addEventListener('click', startTimer)
+
+    // Init
+    (function init(){
+      renderCategories(); renderList(recipes); renderRecs(); renderRating(); doSearch();
+      setTheme(store.get('theme', 0)===1);
+    })();
+  </script>
+</body>
+</html>

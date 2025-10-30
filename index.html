@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie.. | Discover Amazing Recipes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #FF7E5F;
+            --secondary-color: #FEB47B;
+            --accent-color: #7AC74F;
+            --light-bg: #FFF9F0;
+            --dark-bg: #1A1A2E;
+            --text-light: #333333;
+            --text-dark: #F0F0F0;
+            --card-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-light);
+            transition: var(--transition);
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="none" stroke="%23FF7E5F22" stroke-width="0.5" d="M20,20 Q40,5 60,20 T100,20 M20,50 Q40,35 60,50 T100,50 M20,80 Q40,65 60,80 T100,80"/></svg>');
+            background-attachment: fixed;
+        }
+
+        body.dark-theme {
+            background-color: var(--dark-bg);
+            color: var(--text-dark);
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="none" stroke="%237AC74F22" stroke-width="0.5" d="M20,20 Q40,5 60,20 T100,20 M20,50 Q40,35 60,50 T100,50 M20,80 Q40,65 60,80 T100,80"/></svg>');
+        }
+
+        /* Header Styles */
+        header {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        body.dark-theme header {
+            background-color: rgba(26, 26, 46, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        body.dark-theme nav a {
+            color: var(--text-dark);
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: var(--transition);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark-theme .theme-toggle {
+            color: var(--text-dark);
+        }
+
+        .theme-toggle:hover {
+            background-color: rgba(255, 126, 95, 0.1);
+            transform: rotate(15deg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 6rem 5% 4rem;
+            overflow: hidden;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .search-container {
+            background: white;
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        body.dark-theme .search-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            background: transparent;
+            color: var(--text-light);
+        }
+
+        body.dark-theme .search-input {
+            color: var(--text-dark);
+        }
+
+        .search-btn {
+            padding: 15px 25px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .search-btn:hover {
+            background: #e56e52;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 126, 95, 0.3);
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            color: var(--text-light);
+        }
+
+        body.dark-theme .filter-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-dark);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 5%;
+            bottom: 0;
+            width: 45%;
+            max-width: 600px;
+            z-index: 1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Steam Animation */
+        .steam-container {
+            position: absolute;
+            top: 20%;
+            right: 25%;
+            width: 100px;
+            height: 100px;
+            z-index: 2;
+        }
+
+        .steam {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            filter: blur(5px);
+            animation: steam-rise 8s infinite;
+        }
+
+        .steam:nth-child(1) {
+            left: 20px;
+            animation-delay: 0s;
+        }
+
+        .steam:nth-child(2) {
+            left: 40px;
+            animation-delay: 1s;
+        }
+
+        .steam:nth-child(3) {
+            left: 60px;
+            animation-delay: 2s;
+        }
+
+        .steam:nth-child(4) {
+            left: 30px;
+            animation-delay: 3s;
+        }
+
+        .steam:nth-child(5) {
+            left: 50px;
+            animation-delay: 4s;
+        }
+
+        /* Category Section */
+        .categories {
+            padding: 4rem 5%;
+            background-color: white;
+        }
+
+        body.dark-theme .categories {
+            background-color: #161628;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            background: var(--light-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        body.dark-theme .category-card {
+            background: #202035;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .category-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .category-card:hover .category-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        body.dark-theme .category-card p {
+            color: #aaa;
+        }
+
+        /* Chef's Recommendations */
+        .recommendations {
+            padding: 4rem 5%;
+            background-color: var(--light-bg);
+        }
+
+        body.dark-theme .recommendations {
+            background-color: #1A1A2E;
+        }
+
+        .carousel-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 1rem 0;
+            scrollbar-width: none;
+        }
+
+        .carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .recipe-card {
+            min-width: 300px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        body.dark-theme .recipe-card {
+            background: #202035;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .recipe-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            position: relative;
+        }
+
+        .recipe-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.3), transparent);
+        }
+
+        .recipe-details {
+            padding: 1.5rem;
+        }
+
+        .recipe-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .recipe-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        body.dark-theme .recipe-meta {
+            color: #aaa;
+        }
+
+        .recipe-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .rating {
+            color: #FFD700;
+            font-size: 1.1rem;
+        }
+
+        .favorite-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #ccc;
+            transition: var(--transition);
+        }
+
+        .favorite-btn.active {
+            color: var(--accent-color);
+            transform: scale(1.1);
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .carousel-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        body.dark-theme .carousel-btn {
+            background: #202035;
+        }
+
+        .carousel-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Recipe Detail Page (hidden by default) */
+        .recipe-detail {
+            display: none;
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .recipe-header {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .recipe-main-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--card-shadow);
+            height: 400px;
+        }
+
+        .recipe-main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Steam effect on main recipe image */
+        .recipe-steam-container {
+            position: absolute;
+            top: 10%;
+            left: 15%;
+            width: 100px;
+            height: 100px;
+        }
+
+        .recipe-steam {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            filter: blur(3px);
+            animation: steam-rise 6s infinite;
+        }
+
+        .recipe-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .recipe-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .recipe-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        .recipe-actions-detail {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e56e52;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 126, 95, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        body.dark-theme .btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .recipe-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .recipe-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .ingredients, .instructions {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        body.dark-theme .ingredients,
+        body.dark-theme .instructions {
+            background: #202035;
+        }
+
+        .section-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+            display: inline-block;
+        }
+
+        .ingredients-list {
+            list-style: none;
+        }
+
+        .ingredients-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        body.dark-theme .ingredients-list li {
+            border-bottom: 1px solid #333;
+        }
+
+        .ingredient-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .instruction-steps {
+            counter-reset: step-counter;
+        }
+
+        .instruction-step {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 40px;
+        }
+
+        body.dark-theme .instruction-step {
+            border-bottom: 1px solid #333;
+        }
+
+        .instruction-step::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .voice-btn {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .voice-btn:hover {
+            opacity: 1;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .video-section {
+            margin-top: 3rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        body.dark-theme .video-section {
+            background: #202035;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Timer Component */
+        .timer-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        body.dark-theme .timer-container {
+            background: #202035;
+        }
+
+        .timer-display {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            color: var(--primary-color);
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .timer-btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 50px;
+            background: var(--secondary-color);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .timer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(254, 180, 123, 0.3);
+        }
+
+        .timer-btn.stop {
+            background: #ff6b6b;
+        }
+
+        /* Favorites Page */
+        .favorites-page {
+            display: none;
+            padding: 4rem 5%;
+        }
+
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Add Recipe Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 600px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        body.dark-theme .modal-content {
+            background: #202035;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+            transition: var(--transition);
+        }
+
+        body.dark-theme .close-modal {
+            color: #aaa;
+        }
+
+        .close-modal:hover {
+            color: var(--primary-color);
+            transform: rotate(90deg);
+        }
+
+        .modal h2 {
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        body.dark-theme .form-control {
+            background: #2a2a40;
+            border-color: #333;
+            color: var(--text-dark);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 126, 95, 0.2);
+        }
+
+        .ingredient-inputs, .step-inputs {
+            margin-top: 1rem;
+        }
+
+        .ingredient-group, .step-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .add-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .add-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(122, 199, 79, 0.3);
+        }
+
+        .remove-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .remove-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: #e56e52;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 126, 95, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            color: var(--text-dark);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        @keyframes steam-rise {
+            0% {
+                bottom: 0;
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                bottom: 150px;
+                opacity: 0;
+                transform: scale(1.5);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-image {
+                width: 40%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 5%;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 4rem 5% 2rem;
+                flex-direction: column;
+                text-align: center;
+                min-height: auto;
+            }
+            
+            .hero-content {
+                margin-bottom: 3rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-image {
+                position: relative;
+                right: auto;
+                bottom: auto;
+                width: 80%;
+                margin: 0 auto;
+            }
+            
+            .steam-container {
+                right: 45%;
+                top: 30%;
+            }
+            
+            .categories, .recommendations, .recipe-detail, .favorites-page {
+                padding: 3rem 5% 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .search-container {
+                flex-direction: column;
+                border-radius: 20px;
+            }
+            
+            .search-input {
+                border-radius: 20px 20px 0 0;
+            }
+            
+            .search-btn {
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .filter-options {
+                justify-content: center;
+            }
+            
+            .recipe-header {
+                flex-direction: column;
+            }
+            
+            .recipe-main-image {
+                height: 300px;
+            }
+            
+            .recipe-info h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Page Navigation */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Button with glowing effect */
+        .glow-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glow-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .glow-btn:hover::after {
+            left: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-utensils"></i>
+            <span>CulinaryCanvas</span>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                <li><a href="#" class="nav-link" data-page="favorites">Favorites</a></li>
+                <li><a href="#" class="nav-link" data-page="add-recipe">Add Recipe</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header-actions">
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div class="page active" id="home">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Discover Culinary Delights</h1>
+                <p>Explore thousands of delicious recipes from around the world. From quick weeknight dinners to gourmet weekend feasts, we've got you covered.</p>
+                
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search for recipes...">
+                    <button class="search-btn">Search</button>
+                </div>
+                
+                <div class="filter-options">
+                    <button class="filter-btn">All</button>
+                    <button class="filter-btn">Under 30 min</button>
+                    <button class="filter-btn">Vegetarian</button>
+                    <button class="filter-btn">High Protein</button>
+                </div>
+            </div>
+            
+            <img src="https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Delicious Food" class="hero-image">
+            
+            <!-- Steam Animation -->
+            <div class="steam-container">
+                <div class="steam"></div>
+                <div class="steam"></div>
+                <div class="steam"></div>
+                <div class="steam"></div>
+                <div class="steam"></div>
+            </div>
+        </section>
+        
+        <!-- Categories Section -->
+        <section class="categories">
+            <h2 class="section-title">Categories</h2>
+            
+            <div class="category-grid">
+                <div class="category-card">
+                    <i class="fas fa-pepper-hot category-icon"></i>
+                    <h3>Indian</h3>
+                    <p>Spicy curries, biryanis, and traditional dishes</p>
+                </div>
+                
+                <div class="category-card">
+                    <i class="fas fa-pizza-slice category-icon"></i>
+                    <h3>Italian</h3>
+                    <p>Pastas, pizzas, and Mediterranean flavors</p>
+                </div>
+                
+                <div class="category-card">
+                    <i class="fas fa-drumstick-bite category-icon"></i>
+                    <h3>Chinese</h3>
+                    <p>Stir-fries, noodles, and authentic Asian cuisine</p>
+                </div>
+                
+                <div class="category-card">
+                    <i class="fas fa-hamburger category-icon"></i>
+                    <h3>Fast Food</h3>
+                    <p>Quick bites, burgers, and comfort food</p>
+                </div>
+                
+                <div class="category-card">
+                    <i class="fas fa-heartbeat category-icon"></i>
+                    <h3>Healthy</h3>
+                    <p>Nutritious meals for a balanced lifestyle</p>
+                </div>
+                
+                <div class="category-card">
+                    <i class="fas fa-ice-cream category-icon"></i>
+                    <h3>Desserts</h3>
+                    <p>Sweet treats to satisfy your cravings</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Chef's Recommendations -->
+        <section class="recommendations">
+            <h2 class="section-title">Chef's Recommendations</h2>
+            
+            <div class="carousel-container">
+                <div class="carousel">
+                    <div class="recipe-card">
+                        <div class="recipe-image">
+                            <img src="https://images.pexels.com/photos/5910465/pexels-photo-5910465.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Creamy Pasta">
+                        </div>
+                        <div class="recipe-details">
+                            <h3 class="recipe-title">Creamy Garlic Parmesan Pasta</h3>
+                            <div class="recipe-meta">
+                                <span><i class="far fa-clock"></i> 25 min</span>
+                                <span><i class="far fa-user"></i> Easy</span>
+                            </div>
+                            <div class="recipe-actions">
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <button class="favorite-btn glow-btn" onclick="toggleFavorite(this)"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recipe-card">
+                        <div class="recipe-image">
+                            <img src="https://images.pexels.com/photos/2772537/pexels-photo-2772537.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Chicken Curry">
+                        </div>
+                        <div class="recipe-details">
+                            <h3 class="recipe-title">Spicy Chicken Curry</h3>
+                            <div class="recipe-meta">
+                                <span><i class="far fa-clock"></i> 45 min</span>
+                                <span><i class="far fa-user"></i> Medium</span>
+                            </div>
+                            <div class="recipe-actions">
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <button class="favorite-btn glow-btn" onclick="toggleFavorite(this)"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recipe-card">
+                        <div class="recipe-image">
+                            <img src="https://images.pexels.com/photos/4595579/pexels-photo-4595579.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Chocolate Cake">
+                        </div>
+                        <div class="recipe-details">
+                            <h3 class="recipe-title">Decadent Chocolate Cake</h3>
+                            <div class="recipe-meta">
+                                <span><i class="far fa-clock"></i> 60 min</span>
+                                <span><i class="far fa-user"></i> Medium</span>
+                            </div>
+                            <div class="recipe-actions">
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <button class="favorite-btn glow-btn" onclick="toggleFavorite(this)"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recipe-card">
+                        <div class="recipe-image">
+                            <img src="https://images.pexels.com/photos/2629771/pexels-photo-2629771.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Vegetable Stir Fry">
+                        </div>
+                        <div class="recipe-details">
+                            <h3 class="recipe-title">Rainbow Vegetable Stir Fry</h3>
+                            <div class="recipe-meta">
+                                <span><i class="far fa-clock"></i> 20 min</span>
+                                <span><i class="far fa-user"></i> Easy</span>
+                            </div>
+                            <div class="recipe-actions">
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <button class="favorite-btn glow-btn" onclick="toggleFavorite(this)"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recipe-card">
+                        <div class="recipe-image">
+                            <img src="https://images.pexels.com/photos/2607543/pexels-photo-2607543.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Margherita Pizza">
+                        </div>
+                        <div class="recipe-details">
+                            <h3 class="recipe-title">Classic Margherita Pizza</h3>
+                            <div class="recipe-meta">
+                                <span><i class="far fa-clock"></i> 35 min</span>
+                                <span><i class="far fa-user"></i> Medium</span>
+                            </div>
+                            <div class="recipe-actions">
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <button class="favorite-btn glow-btn" onclick="toggleFavorite(this)"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="carousel-nav">
+                    <button class="carousel-btn" id="prevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-btn" id="nextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Recipe Detail Page -->
+    <div class="page" id="recipe-detail">
+        <div class="recipe-header">
+            <div class="recipe-main-image">
+                <img src="https://images.pexels.com/photos/5910465/pexels-photo-5910465.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Creamy Garlic Parmesan Pasta">
+                
+                <!-- Steam effect on recipe image -->
+                <div class="recipe-steam-container">
+                    <div class="recipe-steam"></div>
+                    <div class="recipe-steam"></div>
+                    <div class="recipe-steam"></div>
+                </div>
+            </div>
+            
+            <div class="recipe-info">
+                <h1>Creamy Garlic Parmesan Pasta</h1>
+                <div class="recipe-stats">
+                    <div class="stat">
+                        <i class="far fa-clock"></i>
+                        <span>Prep: 10 min</span>
+                    </div>
+                    <div class="stat">
+                        <i class="far fa-clock"></i>
+                        <span>Cook: 15 min</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-utensils"></i>
+                        <span>Serves: 4</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-fire"></i>
+                        <span>420 cal</span>
+                    </div>
+                </div>
+                
+                <p>A rich and creamy pasta dish with garlic, parmesan cheese, and fresh herbs. Perfect for a quick weeknight dinner that feels gourmet.</p>
+                
+                <div class="recipe-actions-detail">
+                    <button class="btn btn-primary glow-btn">
+                        <i class="fas fa-play"></i>
+                        Start Cooking
+                    </button>
+                    <button class="btn btn-secondary glow-btn" onclick="toggleFavoriteDetail(this)">
+                        <i class="far fa-heart"></i>
+                        Save Recipe
+                    </button>
+                </div>
+                
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span>4.5 (234 reviews)</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="recipe-content">
+            <div class="ingredients">
+                <h3 class="section-subtitle">Ingredients</h3>
+                <ul class="ingredients-list">
+                    <li>
+                        <input type="checkbox" class="ingredient-checkbox">
+                        <span>8 oz fettuccine pasta</span>
+                    </li>
+                    <li>
+                        <input type="checkbox" class="ingredient-checkbox">
+                        <span>2 tbsp butter</span>
+                    </li>
+                    <li>
+                        <input type="checkbox" class="ingredient-checkbox">
+                        <span>4 cloves garlic, minced</span>
+                    </li>
+                    <li>
+                        <input type="checkbox" class="ingredient-checkbox">
+                        <span>1 cup heavy cream</span>
+                    </li>
+                    <li>
+                        <input type="checkbox" class="ingredient-checkbox">
+                        <span>1 cup freshly grated parmesan cheese</span>
+                    </li>
+                    <li>
+                        <input type="checkbox" class="ingredient-checkbox">
+                        <span>1/2 tsp salt</span>
+                    </li>
+                    <li>
+                        <input type="checkbox" class="ingredient-checkbox">
+                        <span>1/4 tsp black pepper</span>
+                    </li>
+                    <li>
+                        <input type="checkbox" class="ingredient-checkbox">
+                        <span>2 tbsp fresh parsley, chopped</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="instructions">
+                <h3 class="section-subtitle">Instructions</h3>
+                <div class="instruction-steps">
+                    <div class="instruction-step">
+                        <button class="voice-btn" title="Listen to this step">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        Bring a large pot of salted water to a boil. Add fettuccine and cook according to package instructions until al dente. Reserve 1/2 cup of pasta water, then drain the pasta.
+                    </div>
+                    <div class="instruction-step">
+                        <button class="voice-btn" title="Listen to this step">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        In a large skillet, melt butter over medium heat. Add minced garlic and sauté for 1-2 minutes until fragrant, being careful not to burn it.
+                    </div>
+                    <div class="instruction-step">
+                        <button class="voice-btn" title="Listen to this step">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        Pour in the heavy cream and bring to a gentle simmer. Let it cook for 2-3 minutes, stirring occasionally.
+                    </div>
+                    <div class="instruction-step">
+                        <button class="voice-btn" title="Listen to this step">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        Gradually whisk in the grated parmesan cheese until the sauce is smooth and creamy. Season with salt and pepper.
+                    </div>
+                    <div class="instruction-step">
+                        <button class="voice-btn" title="Listen to this step">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        Add the cooked pasta to the skillet and toss to coat evenly in the sauce. If the sauce is too thick, add some reserved pasta water, a tablespoon at a time, until desired consistency is reached.
+                    </div>
+                    <div class="instruction-step">
+                        <button class="voice-btn" title="Listen to this step">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        Remove from heat and stir in fresh parsley. Serve immediately with extra parmesan cheese and black pepper if desired.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Timer Component -->
+        <div class="timer-container">
+            <h3>Step Timer</h3>
+            <div class="timer-display">15:00</div>
+            <p>Time remaining for current step</p>
+            <div class="timer-controls">
+                <button class="timer-btn">Pause</button>
+                <button class="timer-btn stop">Reset</button>
+                <button class="timer-btn">Next Step</button>
+            </div>
+        </div>
+        
+        <!-- Video Section -->
+        <div class="video-section">
+            <h3 class="section-subtitle">Watch Video Tutorial</h3>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/7BDQ7KzXHx0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Favorites Page -->
+    <div class="page" id="favorites">
+        <h2 class="section-title">Your Saved Recipes</h2>
+        
+        <div class="favorites-grid">
+            <div class="recipe-card">
+                <div class="recipe-image">
+                    <img src="https://images.pexels.com/photos/5910465/pexels-photo-5910465.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Creamy Pasta">
+                </div>
+                <div class="recipe-details">
+                    <h3 class="recipe-title">Creamy Garlic Parmesan Pasta</h3>
+                    <div class="recipe-meta">
+                        <span><i class="far fa-clock"></i> 25 min</span>
+                        <span><i class="far fa-user"></i> Easy</span>
+                    </div>
+                    <div class="recipe-actions">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <button class="favorite-btn glow-btn active" onclick="toggleFavorite(this)"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recipe-card">
+                <div class="recipe-image">
+                    <img src="https://images.pexels.com/photos/2772537/pexels-photo-2772537.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Chicken Curry">
+                </div>
+                <div class="recipe-details">
+                    <h3 class="recipe-title">Spicy Chicken Curry</h3>
+                    <div class="recipe-meta">
+                        <span><i class="far fa-clock"></i> 45 min</span>
+                        <span><i class="far fa-user"></i> Medium</span>
+                    </div>
+                    <div class="recipe-actions">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <button class="favorite-btn glow-btn active" onclick="toggleFavorite(this)"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recipe-card">
+                <div class="recipe-image">
+                    <img src="https://images.pexels.com/photos/4595579/pexels-photo-4595579.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Chocolate Cake">
+                </div>
+                <div class="recipe-details">
+                    <h3 class="recipe-title">Decadent Chocolate Cake</h3>
+                    <div class="recipe-meta">
+                        <span><i class="far fa-clock"></i> 60 min</span>
+                        <span><i class="far fa-user"></i> Medium</span>
+                    </div>
+                    <div class="recipe-actions">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <button class="favorite-btn glow-btn active" onclick="toggleFavorite(this)"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Recipe Modal -->
+    <div class="modal" id="addRecipeModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h2>Add New Recipe</h2>
+            
+            <form id="addRecipeForm">
+                <div class="form-group">
+                    <label for="recipeTitle">Recipe Title</label>
+                    <input type="text" id="recipeTitle" class="form-control" placeholder="Enter recipe title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="recipeImage">Upload Image</label>
+                    <input type="file" id="recipeImage" class="form-control" accept="image/*">
+                </div>
+                
+                <div class="form-group">
+                    <label for="youtubeLink">YouTube Video Link (Optional)</label>
+                    <input type="url" id="youtubeLink" class="form-control" placeholder="https://youtube.com/watch?v=...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="prepTime">Prep Time (minutes)</label>
+                    <input type="number" id="prepTime" class="form-control" min="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cookTime">Cook Time (minutes)</label>
+                    <input type="number" id="cookTime" class="form-control" min="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="servings">Servings</label>
+                    <input type="number" id="servings" class="form-control" min="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Ingredients</label>
+                    <div class="ingredient-inputs">
+                        <div class="ingredient-group">
+                            <input type="text" class="form-control" placeholder="Enter ingredient" required>
+                            <button type="button" class="remove-btn" style="display: none;">&times;</button>
+                        </div>
+                    </div>
+                    <button type="button" class="add-btn" id="addIngredient">+</button>
+                </div>
+                
+                <div class="form-group">
+                    <label>Instructions</label>
+                    <div class="step-inputs">
+                        <div class="step-group">
+                            <input type="text" class="form-control" placeholder="Enter cooking step" required>
+                            <button type="button" class="remove-btn" style="display: none;">&times;</button>
+                        </div>
+                    </div>
+                    <button type="button" class="add-btn" id="addStep">+</button>
+                </div>
+                
+                <button type="submit" class="submit-btn">Submit Recipe</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>CulinaryCanvas</h3>
+                <p>Discover, cook, and share delicious recipes from around the world. Join our community of food lovers today!</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-pinterest"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Recipes</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Chef's Corner</a></li>
+                    <li><a href="#">About Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Categories</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Italian</a></li>
+                    <li><a href="#">Indian</a></li>
+                    <li><a href="#">Chinese</a></li>
+                    <li><a href="#">Desserts</a></li>
+                    <li><a href="#">Healthy</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Newsletter</h3>
+                <p>Subscribe to get the latest recipes and cooking tips delivered to your inbox.</p>
+                <div class="form-group">
+                    <input type="email" class="form-control" placeholder="Your email address">
+                    <button class="btn btn-primary" style="margin-top: 10px; width: 100%;">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 CulinaryCanvas. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--primary-color);"></i> for food lovers</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            
+            if (document.body.classList.contains('dark-theme')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        
+        // Check for saved theme preference
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-theme');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+        
+        // Page Navigation
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Hide all pages
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show selected page
+                const targetPage = link.getAttribute('data-page');
+                document.getElementById(targetPage).classList.add('active');
+                
+                // Close mobile menu if open
+                const mobileMenu = document.querySelector('.mobile-menu-btn');
+                if (mobileMenu && mobileMenu.getAttribute('aria-expanded') === 'true') {
+                    mobileMenu.click();
+                }
+            });
+        });
+        
+        // Recipe Cards - Open Recipe Detail
+        const recipeCards = document.querySelectorAll('.recipe-card');
+        recipeCards.forEach(card => {
+            card.addEventListener('click', () => {
+                // Hide all pages
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show recipe detail page
+                document.getElementById('recipe-detail').classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+        
+        // Favorite Toggle
+        function toggleFavorite(btn) {
+            btn.classList.toggle('active');
+            const icon = btn.querySelector('i');
+            
+            if (btn.classList.contains('active')) {
+                icon.classList.remove('fa-heart');
+                icon.classList.add('fas', 'fa-heart');
+            } else {
+                icon.classList.remove('fas', 'fa-heart');
+                icon.classList.add('far', 'fa-heart');
+            }
+        }
+        
+        function toggleFavoriteDetail(btn) {
+            const icon = btn.querySelector('i');
+            
+            if (icon.classList.contains('far')) {
+                icon.classList.remove('far', 'fa-heart');
+                icon.classList.add('fas', 'fa-heart');
+                btn.innerHTML = '<i class="fas fa-heart"></i> Recipe Saved';
+                btn.style.backgroundColor = '#7AC74F';
+            } else {
+                icon.classList.remove('fas', 'fa-heart');
+                icon.classList.add('far', 'fa-heart');
+                btn.innerHTML = '<i class="far fa-heart"></i> Save Recipe';
+                btn.style.backgroundColor = '';
+            }
+        }
+        
+        // Carousel Navigation
+        const carousel = document.querySelector('.carousel');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        nextBtn.addEventListener('click', () => {
+            carousel.scrollBy({
+                left: 350,
+                behavior: 'smooth'
+            });
+        });
+        
+        prevBtn.addEventListener('click', () => {
+            carousel.scrollBy({
+                left: -350,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Add Recipe Modal
+        const addRecipeLink = document.querySelector('[data-page="add-recipe"]');
+        const addRecipeModal = document.getElementById('addRecipeModal');
+        const closeModal = document.getElementById('closeModal');
+        const addRecipeForm = document.getElementById('addRecipeForm');
+        
+        addRecipeLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            addRecipeModal.style.display = 'flex';
+            
+            // Hide all pages
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+        });
+        
+        closeModal.addEventListener('click', () => {
+            addRecipeModal.style.display = 'none';
+            
+            // Show home page
+            document.getElementById('home').classList.add('active');
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === addRecipeModal) {
+                addRecipeModal.style.display = 'none';
+                
+                // Show home page
+                document.getElementById('home').classList.add('active');
+            }
+        });
+        
+        // Add/Remove Ingredients
+        const addIngredientBtn = document.getElementById('addIngredient');
+        const ingredientInputs = document.querySelector('.ingredient-inputs');
+        
+        addIngredientBtn.addEventListener('click', () => {
+            const ingredientGroup = document.createElement('div');
+            ingredientGroup.className = 'ingredient-group';
+            ingredientGroup.innerHTML = `
+                <input type="text" class="form-control" placeholder="Enter ingredient" required>
+                <button type="button" class="remove-btn">&times;</button>
+            `;
+            
+            ingredientInputs.appendChild(ingredientGroup);
+            
+            // Add event listener to remove button
+            const removeBtn = ingredientGroup.querySelector('.remove-btn');
+            removeBtn.style.display = 'flex';
+            removeBtn.addEventListener('click', () => {
+                ingredientGroup.remove();
+            });
+        });
+        
+        // Add/Remove Steps
+        const addStepBtn = document.getElementById('addStep');
+        const stepInputs = document.querySelector('.step-inputs');
+        
+        addStepBtn.addEventListener('click', () => {
+            const stepGroup = document.createElement('div');
+            stepGroup.className = 'step-group';
+            stepGroup.innerHTML = `
+                <input type="text" class="form-control" placeholder="Enter cooking step" required>
+                <button type="button" class="remove-btn">&times;</button>
+            `;
+            
+            stepInputs.appendChild(stepGroup);
+            
+            // Add event listener to remove button
+            const removeBtn = stepGroup.querySelector('.remove-btn');
+            removeBtn.style.display = 'flex';
+            removeBtn.addEventListener('click', () => {
+                stepGroup.remove();
+            });
+        });
+        
+        // Form Submission
+        addRecipeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Recipe submitted successfully!');
+            addRecipeForm.reset();
+            
+            // Clear extra inputs
+            while (ingredientInputs.children.length > 1) {
+                ingredientInputs.removeChild(ingredientInputs.lastChild);
+            }
+            
+            while (stepInputs.children.length > 1) {
+                stepInputs.removeChild(stepInputs.lastChild);
+            }
+            
+            // Close modal
+            addRecipeModal.style.display = 'none';
+            
+            // Show home page
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('home').classList.add('active');
+        });
+        
+        // Timer Functionality
+        const timerDisplay = document.querySelector('.timer-display');
+        const timerControls = document.querySelector('.timer-controls');
+        
+        if (timerDisplay) {
+            let timeLeft = 15 * 60; // 15 minutes in seconds
+            let timerInterval;
+            
+            function updateTimer() {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerDisplay.textContent = "00:00";
+                    alert("Time's up! Move to the next step.");
+                } else {
+                    timeLeft--;
+                }
+            }
+            
+            timerControls.addEventListener('click', (e) => {
+                if (e.target.classList.contains('timer-btn')) {
+                    if (e.target.textContent === "Pause") {
+                        if (timerInterval) {
+                            clearInterval(timerInterval);
+                            timerInterval = null;
+                            e.target.textContent = "Resume";
+                        } else {
+                            timerInterval = setInterval(updateTimer, 1000);
+                            e.target.textContent = "Pause";
+                        }
+                    } else if (e.target.textContent === "Reset") {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                        timeLeft = 15 * 60;
+                        updateTimer();
+                        document.querySelector('.timer-btn:not(.stop)').textContent = "Pause";
+                    } else if (e.target.textContent === "Next Step") {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                        timeLeft = 15 * 60;
+                        updateTimer();
+                        document.querySelector('.timer-btn:not(.stop)').textContent = "Pause";
+                        // In a real app, this would advance to the next step
+                        alert("Advanced to next step!");
+                    }
+                }
+            });
+            
+            // Initialize timer
+            updateTimer();
+        }
+        
+        // Voice Narration (simulated)
+        const voiceButtons = document.querySelectorAll('.voice-btn');
+        voiceButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // In a real app, this would trigger text-to-speech
+                btn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-check"></i>';
+                }, 1000);
+                
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                }, 2000);
+                
+                alert("Voice narration would play here in a real application.");
+            });
+        });
+        
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('nav ul');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+                mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
+                navMenu.style.display = isExpanded ? 'none' : 'flex';
+                mobileMenuBtn.innerHTML = isExpanded ? '<i class="fas fa-bars"></i>' : '<i class="fas fa-times"></i>';
+            });
+        }
+        
+        // Search Functionality
+        const searchInput = document.querySelector('.search-input');
+        const searchBtn = document.querySelector('.search-btn');
+        
+        if (searchInput && searchBtn) {
+            searchBtn.addEventListener('click', () => {
+                const query = searchInput.value.trim();
+                if (query) {
+                    alert(`Searching for: ${query}`);
+                    // In a real app, this would trigger a search
+                }
+            });
+            
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    searchBtn.click();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
